@@ -133,7 +133,7 @@ jobs:
         run: echo "${{ steps.setup.outputs.build-id }}" > build_id.txt
 
       - name: Upload build_id as artifact
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ inputs.flavor }}_build_id
           compression-level: 0
@@ -159,7 +159,7 @@ jobs:
           SENTRY_LOG_LEVEL: ${{ github.run_attempt > 1 && 'debug' || inputs.sentry-log-level }}
 
       - name: Stash build output
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ inputs.flavor }}_app_outputs
           path: |
@@ -209,7 +209,7 @@ jobs:
           pre-build-script: ${{ inputs.pre-build-script }}
 
       - name: Unstash build output
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           name: ${{ inputs.flavor }}_app_outputs
           path: ${{ inputs.working-directory }}${{ needs.build.outputs.app-module-path }}/build/outputs/
