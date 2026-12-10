@@ -147,7 +147,7 @@ jobs:
       # Publish test results to pull requests
       - name: Publish Unit Test Results
         if: ${{ fromJSON(inputs.run-tests) && steps.tests.outcome == 'success' }}
-        uses: EnricoMi/publish-unit-test-result-action@v2.21.0
+        uses: EnricoMi/publish-unit-test-result-action@v2.26.0
         with:
           check_name: 'Unit Test Results'
           files: ${{ steps.setup.outputs.app-module-path }}/build/test-results/**/*.xml
@@ -223,7 +223,7 @@ jobs:
       # Find and create/replace the comment the Coeus Analysis output
       - name: Find Coeus Comment
         id: coeus-comment-find
-        uses: peter-evans/find-comment@1769778a0c5bd330272d749d12c036d65e70d39d
+        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad # v4.0.0
         with:
           issue-number: ${{ github.event.pull_request.number }}
           comment-author: 'github-actions[bot]'
@@ -231,7 +231,7 @@ jobs:
 
       - name: Comment Coeus Output
         id: coeus-comment
-        uses: peter-evans/create-or-update-comment@b95e16d2859ad843a14218d1028da5b2c4cbc4b4
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           comment-id: ${{ steps.coeus-comment-find.outputs.comment-id }}
           issue-number: ${{ github.event.pull_request.number }}

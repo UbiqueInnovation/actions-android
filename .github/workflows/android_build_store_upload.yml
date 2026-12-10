@@ -136,7 +136,7 @@ jobs:
 
       # Upload the .aab artifact so the upload job (and humans) can download it
       - name: Stash app bundle
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: app-bundle
           path: ${{ inputs.working-directory }}${{ env.AAB_STAGING_DIR }}/*.aab
@@ -173,7 +173,7 @@ jobs:
           pre-build-script: ${{ inputs.pre-build-script }}
 
       - name: Unstash app bundle
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           name: app-bundle
           path: ${{ inputs.working-directory }}${{ env.AAB_STAGING_DIR }}
