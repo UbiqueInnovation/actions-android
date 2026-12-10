@@ -13,10 +13,6 @@ inputs:
   jdk:
     description: 'The JDK version to use.'
     required: true
-  jdk-distribution:
-    description: 'The JDK distribution to use.'
-    required: false
-    default: 'zulu'
   setup-rust:
     description: 'Whether to set up the Rust toolchain.'
     required: true
@@ -41,8 +37,9 @@ runs:
     - name: Set up JDK
       uses: actions/setup-java@v6.3.0
       with:
-        distribution: ${{ inputs.jdk-distribution }}
+        distribution: 'zulu'
         java-version: ${{ inputs.jdk }}
+        cache-jdk: true
 
     - name: Setup Gradle Cache
       uses: $/.github/actions/gradle-cache-setup
