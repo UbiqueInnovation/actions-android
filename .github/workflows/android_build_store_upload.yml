@@ -52,6 +52,9 @@ on:
     secrets:
       ANDROID_JENKINS_PAT:
         required: true
+      SSH_KEY:
+        description: 'SSH key to import for repository and submodule checkouts'
+        required: false
       UB_ARTIFACTORY_URL_ANDROID:
         required: true
       UB_ARTIFACTORY_USER:
@@ -94,6 +97,14 @@ jobs:
       flavor-capitalized: ${{ steps.setup.outputs.flavor-capitalized }}
       app-module-path: ${{ steps.setup.outputs.app-module-path }}
     steps:
+      - name: Setup SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        if: ${{ env.SSH_KEY != '' }}
+        uses: $/.github/actions/ssh-setup
+        with:
+          ssh-private-key: ${{ secrets.SSH_KEY }}
+
       - name: Setup Android app build environment
         id: setup
         uses: $/.github/actions/android-app-setup
@@ -160,6 +171,14 @@ jobs:
       CMAKE_BUILD_PARALLEL_LEVEL: 8
       "ORG_GRADLE_PROJECT_kotlin.compiler.execution.strategy": "in-process"
     steps:
+      - name: Setup SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        if: ${{ env.SSH_KEY != '' }}
+        uses: $/.github/actions/ssh-setup
+        with:
+          ssh-private-key: ${{ secrets.SSH_KEY }}
+
       - name: Setup Android environment
         uses: $/.github/actions/android-app-setup
         with:
