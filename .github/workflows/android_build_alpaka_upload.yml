@@ -121,6 +121,7 @@ jobs:
         uses: $/.github/actions/android-app-setup
         with:
           checkout-token: ${{ secrets.ANDROID_JENKINS_PAT }}
+          checkout-ssh-key: ${{ secrets.SSH_KEY }}
           use-git-lfs: ${{ inputs.use-git-lfs }}
           jdk: ${{ inputs.jdk }}
           setup-rust: ${{ inputs.setup-rust }}
@@ -200,6 +201,7 @@ jobs:
         uses: $/.github/actions/android-app-setup
         with:
           checkout-token: ${{ secrets.ANDROID_JENKINS_PAT }}
+          checkout-ssh-key: ${{ secrets.SSH_KEY }}
           use-git-lfs: ${{ inputs.use-git-lfs }}
           jdk: ${{ inputs.jdk }}
           setup-rust: false

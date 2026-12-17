@@ -5,6 +5,9 @@ inputs:
   checkout-token:
     description: 'Token used for checkout.'
     required: true
+  checkout-ssh-key:
+    description: 'SSH key used for repository and submodule checkouts.'
+    required: false
   use-git-lfs:
     description: 'Use git lfs during repository checkout.'
     required: true
@@ -51,6 +54,7 @@ runs:
       uses: $/.github/actions/android-base-setup
       with:
         checkout-token: ${{ inputs.checkout-token }}
+        checkout-ssh-key: ${{ inputs.checkout-ssh-key }}
         use-git-lfs: ${{ inputs.use-git-lfs }}
         jdk: ${{ inputs.jdk }}
         setup-rust: ${{ inputs.setup-rust }}

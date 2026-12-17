@@ -7,6 +7,9 @@ inputs:
   checkout-token:
     description: 'Token used for checkout.'
     required: true
+  checkout-ssh-key:
+    description: 'SSH key used for repository and submodule checkouts.'
+    required: false
   use-git-lfs:
     description: 'Use git lfs during repository checkout.'
     required: true
@@ -30,6 +33,7 @@ runs:
       uses: actions/checkout@v7.0.1
       with:
         token: ${{ inputs.checkout-token }}
+        ssh-key: ${{ inputs.checkout-ssh-key }}
         submodules: 'recursive'
         lfs: ${{ inputs.use-git-lfs }}
         fetch-depth: 10
